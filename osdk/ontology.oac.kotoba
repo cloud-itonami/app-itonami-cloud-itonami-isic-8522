@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-8522
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.technicalvocationalsecondaryeducation.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-8522")
+  (:iri-base "https://itonami.cloud/ns/technical-vocational-secondary-education#")
+
+  (class :technical-vocational-secondary-education/StudentIntakeRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:technical-vocational-secondary-education/DomainGovernedArtifact])
+    (:primary-key :technical-vocational-secondary-education/entityId)
+    (:required [:technical-vocational-secondary-education/entityId :technical-vocational-secondary-education/studentName :technical-vocational-secondary-education/enrollmentDate :technical-vocational-secondary-education/priorEducationLevel :technical-vocational-secondary-education/isEligible])
+    (:invariant "isEligible must be true before any downstream assessment or screening can be initiated.")
+    (:meaning "Enforces that a student cannot proceed past intake without meeting minimum prior education requirements defined by ISIC Rev.5 8522."))
+
+  (class :technical-vocational-secondary-education/JurisdictionAssessment
+    (:extends [:kotoba/Resource])
+    (:implements [:technical-vocational-secondary-education/DomainGovernedArtifact])
+    (:primary-key :technical-vocational-secondary-education/entityId)
+    (:required [:technical-vocational-secondary-education/entityId :technical-vocational-secondary-education/jurisdictionCode :technical-vocational-secondary-education/assessmentDate :technical-vocational-secondary-education/complianceScore :technical-vocational-secondary-education/isApproved])
+    (:invariant "isApproved must be true on the linked JurisdictionAssessment before AcademicIntegrityScreening can be created.")
+    (:meaning "Acts as a regulatory gate ensuring only jurisdiction-approved students advance to academic integrity screening."))
+
+  (class :technical-vocational-secondary-education/AcademicIntegrityScreening
+    (:extends [:kotoba/Resource])
+    (:implements [:technical-vocational-secondary-education/DomainGovernedArtifact])
+    (:primary-key :technical-vocational-secondary-education/entityId)
+    (:required [:technical-vocational-secondary-education/entityId :technical-vocational-secondary-education/screeningDate :technical-vocational-secondary-education/integrityScore :technical-vocational-secondary-education/hasViolations :technical-vocational-secondary-education/reviewerNotes])
+    (:invariant "isCertified must be true on the linked WorkplaceSafetyTrainingRecord before CertificationFinalization is permitted.")
+    (:meaning "Guarantees that workplace-safety training is completed and certified before any certification finalization occurs."))
+
+  (class :technical-vocational-secondary-education/WorkplaceSafetyTrainingRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:technical-vocational-secondary-education/DomainGovernedArtifact])
+    (:primary-key :technical-vocational-secondary-education/entityId)
+    (:required [:technical-vocational-secondary-education/entityId :technical-vocational-secondary-education/trainingCompletedDate :technical-vocational-secondary-education/trainingHours :technical-vocational-secondary-education/isCertified :technical-vocational-secondary-education/trainingProvider])
+    (:invariant "Each stage must have a completed predecessor record; no stage may be skipped or reordered.")
+    (:meaning "Enforces strict ordering of the vocational education pipeline from intake through graduation."))
+
+  (class :technical-vocational-secondary-education/CertificationFinalization
+    (:extends [:kotoba/Resource])
+    (:implements [:technical-vocational-secondary-education/DomainGovernedArtifact])
+    (:primary-key :technical-vocational-secondary-education/entityId)
+    (:required [:technical-vocational-secondary-education/entityId :technical-vocational-secondary-education/certificationCode :technical-vocational-secondary-education/finalizationDate :technical-vocational-secondary-education/cumulativeGpa :technical-vocational-secondary-education/isFinalized])
+    (:invariant "Every objectType mutation must produce an append-only audit entry with timestamp and actor identity.")
+    (:meaning "Ensures all state transitions in the vocational education pipeline are recorded in an immutable audit ledger for transparency and data sover"))
+
+  (class :technical-vocational-secondary-education/GraduationFinalization
+    (:extends [:kotoba/Resource])
+    (:implements [:technical-vocational-secondary-education/DomainGovernedArtifact])
+    (:primary-key :technical-vocational-secondary-education/entityId)
+    (:required [:technical-vocational-secondary-education/entityId :technical-vocational-secondary-education/graduationDate :technical-vocational-secondary-education/diplomaNumber :technical-vocational-secondary-education/isGraduated :technical-vocational-secondary-education/transcriptVersion])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A record representing the final administrative step of a student's graduation from a technical and vocational secondary education program."))
+
+  (relation :technical-vocational-secondary-education/hasJurisdictionAssessment
+    (:from :technical-vocational-secondary-education/StudentIntakeRecord)
+    (:to :technical-vocational-secondary-education/JurisdictionAssessment)
+    (:foreign-key :technical-vocational-secondary-education/entityId))
+
+  (relation :technical-vocational-secondary-education/hasAcademicIntegrityScreening
+    (:from :technical-vocational-secondary-education/StudentIntakeRecord)
+    (:to :technical-vocational-secondary-education/AcademicIntegrityScreening)
+    (:foreign-key :technical-vocational-secondary-education/entityId))
+
+  (relation :technical-vocational-secondary-education/hasWorkplaceSafetyTraining
+    (:from :technical-vocational-secondary-education/StudentIntakeRecord)
+    (:to :technical-vocational-secondary-education/WorkplaceSafetyTrainingRecord)
+    (:foreign-key :technical-vocational-secondary-education/entityId))
+
+  (relation :technical-vocational-secondary-education/leadsToCertification
+    (:from :technical-vocational-secondary-education/WorkplaceSafetyTrainingRecord)
+    (:to :technical-vocational-secondary-education/CertificationFinalization)
+    (:foreign-key :technical-vocational-secondary-education/entityId))
+
+  (relation :technical-vocational-secondary-education/resultsInGraduation
+    (:from :technical-vocational-secondary-education/CertificationFinalization)
+    (:to :technical-vocational-secondary-education/GraduationFinalization)
+    (:foreign-key :technical-vocational-secondary-education/entityId))
+
+  (action :technical-vocational-secondary-education/register-student-intake
+    (:target :technical-vocational-secondary-education/StudentIntakeRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new student intake record with eligibility evaluation based on prior education and application data."))
+
+  (action :technical-vocational-secondary-education/conduct-jurisdiction-assessment
+    (:target :technical-vocational-secondary-education/JurisdictionAssessment)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiates and records a jurisdictional compliance assessment for a student's vocational education application."))
+
+  (action :technical-vocational-secondary-education/perform-integrity-screening
+    (:target :technical-vocational-secondary-education/AcademicIntegrityScreening)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Triggers an academic integrity review and records the screening outcome for a student."))
+
+  (action :technical-vocational-secondary-education/record-safety-training-completion
+    (:target :technical-vocational-secondary-education/WorkplaceSafetyTrainingRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Logs the completion of mandatory workplace-safety training and issues certification status."))
+
+  (action :technical-vocational-secondary-education/finalize-certification
+    (:target :technical-vocational-secondary-education/CertificationFinalization)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Completes the certification process by verifying all prerequisites and issuing the official certification code."))
+
+  (action :technical-vocational-secondary-education/finalize-graduation
+    (:target :technical-vocational-secondary-education/GraduationFinalization)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Executes the final graduation administrative step, issuing the diploma and closing the student's academic record."))
+
+)
