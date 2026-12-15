@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-852-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic8522",
+  "ontologySha256": "65d42afa3d9a2aa025650006c59b205a380a61032f69fbaf681c8c1017e38ae1",
+  "ontologyMetadataSha256": "3b14ac2f4f13519b5042e1e03b88f6b7ec98c240c03c19dc9eb1339f0a6d1da1",
+  "sdkTreeSha256": "e59e0782e3f9f02b47576f30e5d1bfc006de6aa25106fbd907d19174c640ef76",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "d5f03fb014ae380686d18e4a309c990eb3299c77bce9aa69c8fc70f51a7b848f"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "3fc7c2c82e97690cf7a56bbc85049ac338db6a876ff70fe883e0c1343a4a8843"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "b669048ba8b8b2fd61a66ca33d4c09c66ead00017bcc7b6f4abc89dbec0b9353"
+    },
+    {
+      "path": "sdk/ontology/actions/conductJurisdictionAssessment.ts",
+      "sha256": "573fc271d226440a6d9ab7b2ab5f78f1cd6f8d199f39a3b49f3557c05f4dfdfe"
+    },
+    {
+      "path": "sdk/ontology/actions/finalizeCertification.ts",
+      "sha256": "67f974311d1a1dc1dc66e8aa10c57672c431fdae12a95bce9404f06816a069e7"
+    },
+    {
+      "path": "sdk/ontology/actions/finalizeGraduation.ts",
+      "sha256": "0ad143e14e2a0f6d42a803cf0b1cd51eb308fb50dec1bacc4f7476a49f91752f"
+    },
+    {
+      "path": "sdk/ontology/actions/performIntegrityScreening.ts",
+      "sha256": "809dd2ee6a3f4f3c606ba4b384e438d257649611d5a0f253815c32a860c427ef"
+    },
+    {
+      "path": "sdk/ontology/actions/recordSafetyTrainingCompletion.ts",
+      "sha256": "ae4f495af5bdc2d0e0efc88f0651ec67444e085626e5b1f262adc477abc28643"
+    },
+    {
+      "path": "sdk/ontology/actions/registerStudentIntake.ts",
+      "sha256": "60e902ece4d35f17dc85575c324f88f75cb781e8547afc3e13ff6b2f72e4851c"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "c6f74e1689d0976b51ada56b2197a01539531024f202761e0abd274e8aefa007"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "b622bf778cf633718f7b474c1d78af95011e2e4919c0e22d16b99b7adc8c0323"
+    },
+    {
+      "path": "sdk/ontology/objects/AcademicIntegrityScreening.ts",
+      "sha256": "62401672518a83da40796f211443345ae46aa0ae535191a8c489b57c2e4d159c"
+    },
+    {
+      "path": "sdk/ontology/objects/CertificationFinalization.ts",
+      "sha256": "961b95a152923728468228df7deeabd9693be18bd2499261c24891329fbd36ca"
+    },
+    {
+      "path": "sdk/ontology/objects/GraduationFinalization.ts",
+      "sha256": "f4e50c71d1bf9d38db8ef35cd5ee9a4021e3bcf8766bc83559c842482aa77433"
+    },
+    {
+      "path": "sdk/ontology/objects/JurisdictionAssessment.ts",
+      "sha256": "58a274b1c0a017ee32d496bb604f5cac958f16e3d056dbed223bac5830d714b6"
+    },
+    {
+      "path": "sdk/ontology/objects/StudentIntakeRecord.ts",
+      "sha256": "5cfe7ac8f327f261fca64b1ab4c4e9170f89ce69f2ab640bb88f20a7e8579157"
+    },
+    {
+      "path": "sdk/ontology/objects/WorkplaceSafetyTrainingRecord.ts",
+      "sha256": "54dc6269f5f99191ed81141b0c39dcab8478d491d320b9cf779f0f37a3912c6b"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
