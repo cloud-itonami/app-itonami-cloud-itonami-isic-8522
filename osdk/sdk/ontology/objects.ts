@@ -1,6 +1,6 @@
-export { AcademicIntegrityScreening } from './objects/AcademicIntegrityScreening.js';
-export { CertificationFinalization } from './objects/CertificationFinalization.js';
-export { GraduationFinalization } from './objects/GraduationFinalization.js';
-export { JurisdictionAssessment } from './objects/JurisdictionAssessment.js';
-export { StudentIntakeRecord } from './objects/StudentIntakeRecord.js';
-export { WorkplaceSafetyTrainingRecord } from './objects/WorkplaceSafetyTrainingRecord.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { Isic8522ConceptNode } from './objects/Isic8522ConceptNode.js';
+export { Isic8522CrosswalkEdge } from './objects/Isic8522CrosswalkEdge.js';
+export { Isic8522Receipt } from './objects/Isic8522Receipt.js';
+export { Isic8522SchemeEntry } from './objects/Isic8522SchemeEntry.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';
